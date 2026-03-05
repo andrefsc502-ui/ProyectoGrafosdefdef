@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Editor de Grafos</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>Proyecto: Grafos</span>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Inicio</a>
+        <a href="teoria.html">Teoría</a>
+        <a class="active" href="grafo.html">Editor de Grafos</a>
+      </nav>
+    </header>
+
+    <main class="container container-wide">
+      <section class="card">
+        <div class="row-between">
+          <div>
+            <h1 class="page-title">Editor de Grafos</h1>
+            <p class="muted">
+              Crea nodos, aristas, edítalos, exporta/importa y genera matriz.
+              Incluye camino crítico (camino más largo en DAG).
+            </p>
+          </div>
+          <div class="tag">Canvas + JS</div>
+        </div>
+      </section>
+
+      <section class="layout-3col">
+        <!-- CONTROLES -->
+        <div class="card">
+          <h2>Controles</h2>
+
+          <div class="form-grid">
+            <div class="field">
+              <span>Modo</span>
+              <div class="segmented" role="group" aria-label="Modo">
+                <button id="modeSelect" class="seg active" type="button">
+                  Seleccionar/Mover
+                </button>
+                <button id="modeNode" class="seg" type="button">
+                  Agregar Nodo
+                </button>
+                <button id="modeEdge" class="seg" type="button">
+                  Agregar Arista
+                </button>
+              </div>
+            </div>
+
+            <label class="field">
+              <span>Etiqueta del nodo (crear / editar)</span>
+              <input
+                id="nodeLabel"
+                type="text"
+                placeholder="Ej: A (vacío = auto)"
+              />
+            </label>
+
+            <label class="field">
+              <span>Color del nodo (crear / editar)</span>
+              <input id="nodeColor" type="color" value="#2563eb" />
+            </label>
+
+            <label class="field">
+              <span>Peso de arista (crear / editar)</span>
+              <input id="edgeWeight" type="number" step="1" value="1" />
+            </label>
+
+            <label class="field">
+              <span>Color de arista (crear / editar)</span>
+              <input id="edgeColor" type="color" value="#0f172a" />
+            </label>
+
+            <label class="field check">
+              <input id="edgeDirected" type="checkbox" />
+              <span>Arista dirigida (crear / editar)</span>
+            </label>
+          </div>
+
+          <div class="toolbar">
+            <button id="updateSelected" class="btn primary" type="button">
+              Actualizar seleccionado
+            </button>
+            <button id="deleteSelected" class="btn danger" type="button">
+              Borrar seleccionado
+            </button>
+            <button id="clearAll" class="btn danger-outline" type="button">
+              Limpiar pizarra
+            </button>
+            <button id="genMatrix" class="btn primary" type="button">
+              Crear matriz de adyacencia
+            </button>
+          </div>
+
+          <div class="card-soft" style="margin-top: 12px">
+            <h3 style="margin: 0 0 10px">Importar / Exportar</h3>
+            <div class="toolbar" style="margin-top: 0">
+              <button id="exportGraph" class="btn" type="button">
+                Exportar JSON
+              </button>
+              <button id="importGraphBtn" class="btn" type="button">
+                Importar JSON
+              </button>
+              <input
+                id="importFile"
+                type="file"
+                accept="application/json"
+                hidden
+              />
+            </div>
+            <p class="muted" style="margin: 10px 0 0">
+              El JSON guarda nodos (posición, color, etiqueta) y aristas (peso,
+              dirigido, color).
+            </p>
+          </div>
+        </div>
+
+        <!-- PIZARRA -->
+        <div class="card canvas-card">
+          <h2>Pizarra</h2>
+          <div class="canvas-wrap">
+            <canvas id="board" width="2200" height="1200"></canvas>
+          </div>
+        </div>
+
+        <!-- INSTRUCCIONES -->
+        <aside class="card">
+          <h2>Instrucciones rápidas</h2>
+          <div class="help card-soft">
+            <ul class="bullets">
+              <li>
+                <b>Agregar Nodo:</b> modo “Agregar Nodo” → click en la pizarra.
+              </li>
+              <li>
+                <b>Agregar Arista:</b> modo “Agregar Arista” → click origen y
+                luego destino.
+              </li>
+              <li>
+                <b>Bucle:</b> en modo arista, origen y destino = el mismo nodo.
+              </li>
+              <li>
+                <b>Seleccionar:</b> modo “Seleccionar/Mover” → click en nodo o
+                arista.
+              </li>
+              <li><b>Mover nodo:</b> click y arrastra (modo seleccionar).</li>
+              <li>
+                <b>Editar nodo:</b> selecciona nodo → cambia “Etiqueta/Color del
+                nodo” → <b>Actualizar seleccionado</b>.
+              </li>
+              <li>
+                <b>Editar arista:</b> selecciona arista → cambia
+                “Peso/Color/Dirigida” → <b>Actualizar seleccionado</b>.
+              </li>
+              <li>
+                <b>Importar/Exportar:</b> usa los botones JSON para
+                guardar/cargar tu grafo.
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+
+      <!-- MATRIZ -->
+      <section class="card" style="margin-top: 14px">
+        <h2>Matriz de adyacencia</h2>
+        <p class="muted">
+          Se genera con el grafo actual (pesos). Incluye sumas por fila/columna,
+          contadores no-cero y máximos.
+        </p>
+
+        <div class="matrix-layout">
+          <div id="matrixArea" class="matrix-area card-soft">
+            <div class="muted">Aún no se generó la matriz.</div>
+          </div>
+
+          <div class="card-soft">
+            <h3>Datos (máximos)</h3>
+            <div class="kv" id="statsArea">
+              <div class="muted">—</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- CAMINO CRÍTICO -->
+      <section class="card" style="margin-top: 14px">
+        <h2>Algoritmo de Johnson — Camino crítico (camino más largo en DAG)</h2>
+        <p class="muted">
+          Condiciones: <b>grafo dirigido</b> (todas las aristas dirigidas),
+          <b>sin ciclos (DAG)</b>, <b>pesos no negativos</b>, y debe existir
+          <b>inicio</b> y <b>fin</b>.
+        </p>
+
+        <div class="algo-grid">
+          <label class="field">
+            <span>Nodo inicio</span>
+            <select id="startNode"></select>
+          </label>
+
+          <label class="field">
+            <span>Nodo fin</span>
+            <select id="endNode"></select>
+          </label>
+
+          <label class="field check algo-check">
+            <input id="onlyCritical" type="checkbox" />
+            <span>Mostrar solo el camino crítico (oculta lo demás)</span>
+          </label>
+
+          <div class="algo-actions">
+            <button id="findCritical" class="btn primary" type="button">
+              Encontrar camino crítico
+            </button>
+            <button id="clearCritical" class="btn" type="button">
+              Quitar resaltado
+            </button>
+          </div>
+        </div>
+
+        <div id="criticalOutput" class="card-soft" style="margin-top: 12px">
+          <div class="muted">Aún no se calculó el camino crítico.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-title">Datos del proyecto</div>
+            <div class="footer-item">
+              <span>Proyecto:</span> Editor de Grafos + Matriz de Adyacencia
+            </div>
+            <div class="footer-item">
+              <span>Tecnologías:</span> HTML · CSS · JavaScript
+            </div>
+            <div class="footer-item">
+              <span>Universidad:</span> Universidad Cotolica Boliviana "San
+              Pablo"
+              <!-- TODO -->
+            </div>
+          </div>
+
+          <div>
+            <div class="footer-title">Estudiante</div>
+            <div class="footer-item">
+              <span>Nombre:</span> Andre Fernando Suxo Codori
+              <!-- TODO -->
+            </div>
+            <div class="footer-item">
+              <span>Carrera:</span> Ingenieria de Sistemas
+              <!-- TODO -->
+            </div>
+            <div class="footer-item">
+              <span>Materia:</span> Analisis de Algoritmos
+              <!-- TODO -->
+            </div>
+          </div>
+
+          <div>
+            <div class="footer-title">Docente</div>
+            <div class="footer-item">
+              Vicente Yamil Cardenas
+              <!-- TODO -->
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          © <span id="year"></span> — Proyecto Académico
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/grafo.js"></script>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

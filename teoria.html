@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Teoría - Algoritmos Matemáticos</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>Proyecto: Grafos</span>
+      </div>
+      <nav class="nav">
+        <a href="index.html">Inicio</a>
+        <a class="active" href="teoria.html">Teoría</a>
+        <a href="grafo.html">Editor de Grafos</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h1 class="page-title">ALGORITMOS MATEMÁTICOS</h1>
+      </section>
+
+      <section class="grid-2">
+        <article class="card">
+          <h2>1) Concepto de algoritmo</h2>
+          <p class="muted">
+            Un algoritmo es un conjunto finito de pasos para resolver un
+            problema.
+          </p>
+
+          <div class="video-card">
+            <!-- TODO: https://www.youtube.com/embed/VIDEO_ID -->
+            <iframe
+              src="https://www.youtube.com/embed/VIDEO_ID_AQUI"
+              title="Video - Concepto de algoritmo"
+              loading="lazy"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <ul class="bullets">
+            <li>Entrada / Proceso / Salida</li>
+            <li>Complejidad (tiempo y memoria)</li>
+            <li>Correctitud</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h2>2) Representación</h2>
+          <p class="muted">
+            Pseudocódigo, diagramas de flujo, listas y matrices de adyacencia.
+          </p>
+
+          <div class="video-card">
+            <!-- TODO: https://www.youtube.com/embed/VIDEO_ID -->
+            <iframe
+              src="https://www.youtube.com/embed/VIDEO_ID_AQUI"
+              title="Video - Representación"
+              loading="lazy"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <ul class="bullets">
+            <li>Listas vs matrices</li>
+            <li>Ventajas y desventajas</li>
+            <li>Ejemplos</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h2>3) Grafos (base)</h2>
+          <p class="muted">
+            Vértices, aristas, pesos, grafos dirigidos/no dirigidos, bucles.
+          </p>
+
+          <div class="video-card">
+            <!-- TODO: https://www.youtube.com/embed/VIDEO_ID -->
+            <iframe
+              src="https://www.youtube.com/embed/VIDEO_ID_AQUI"
+              title="Video - Grafos"
+              loading="lazy"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <ul class="bullets">
+            <li>Grado</li>
+            <li>Camino, ciclo</li>
+            <li>Conectividad</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h2>4) Algoritmos en grafos</h2>
+          <p class="muted">BFS/DFS, caminos mínimos, etc.</p>
+
+          <div class="video-card">
+            <!-- TODO: https://www.youtube.com/embed/VIDEO_ID -->
+            <iframe
+              src="https://www.youtube.com/embed/VIDEO_ID_AQUI"
+              title="Video - Algoritmos en grafos"
+              loading="lazy"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <ul class="bullets">
+            <li>BFS / DFS</li>
+            <li>Dijkstra</li>
+            <li>Matriz de adyacencia</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-title">Datos del proyecto</div>
+            <div class="footer-item">
+              <span>Proyecto:</span> Editor de Grafos + Matriz de Adyacencia
+            </div>
+            <div class="footer-item">
+              <span>Tecnologías:</span> HTML · CSS · JavaScript
+            </div>
+            <div class="footer-item">
+              <span>Universidad:</span> Universidad Cotolica Boliviana "San
+              Pablo"
+              <!-- TODO -->
+            </div>
+          </div>
+
+          <div>
+            <div class="footer-title">Estudiante</div>
+            <div class="footer-item">
+              <span>Nombre:</span> Andre Fernando Suxo Codori
+              <!-- TODO -->
+            </div>
+            <div class="footer-item">
+              <span>Carrera:</span> Ingenieria de Sistemas
+              <!-- TODO -->
+            </div>
+            <div class="footer-item">
+              <span>Materia:</span> Analisis de Algoritmos
+              <!-- TODO -->
+            </div>
+          </div>
+
+          <div>
+            <div class="footer-title">Docente</div>
+            <div class="footer-item">
+              Vicente Yamil Cardenas
+              <!-- TODO -->
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          © <span id="year"></span> — Proyecto Académico
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
